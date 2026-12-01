@@ -1,0 +1,10 @@
+langchain-core
+langchain-community
+langchain-classic
+langchain-text-splitters
+langchain-huggingface
+langchain-chroma
+langchain-google-genai
+sentence-transformers
+rank_bm25
+python-dotenv

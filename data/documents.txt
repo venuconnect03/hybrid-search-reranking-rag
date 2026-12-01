@@ -1,0 +1,210 @@
+ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING
+
+Artificial Intelligence (AI) is a field of computer science focused on
+developing systems that perform tasks requiring human-like intelligence.
+These tasks include reasoning, problem-solving, language understanding,
+and decision-making.
+
+Machine Learning (ML) is a subset of artificial intelligence that enables
+systems to learn patterns from data and make predictions without being
+explicitly programmed for every situation. Common machine learning
+approaches include supervised learning, unsupervised learning, and
+reinforcement learning.
+
+Deep Learning is a subset of machine learning that uses neural networks
+with multiple layers to learn complex patterns. It is widely used in
+computer vision, natural language processing, speech recognition, and
+generative AI applications.
+
+
+LARGE LANGUAGE MODELS
+
+Large Language Models (LLMs) are machine learning models trained on large
+amounts of text to understand and generate human language. They can
+perform tasks such as answering questions, summarizing documents,
+generating code, and extracting information.
+
+Transformers are neural network architectures widely used to build modern
+LLMs. Their self-attention mechanism helps models identify relationships
+between tokens in a sequence and process contextual information.
+
+A prompt is an instruction or input provided to a language model.
+Prompt engineering involves designing clear instructions and supplying
+appropriate context to improve the relevance and quality of model outputs.
+
+Temperature is a model-generation parameter that influences output
+variability. Lower values generally produce more predictable responses,
+while higher values generally produce more varied responses.
+
+
+RETRIEVAL-AUGMENTED GENERATION
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with
+large language models. Instead of relying only on information learned
+during training, a RAG system retrieves relevant information from an
+external knowledge source and provides it to the language model as context.
+
+A typical RAG pipeline contains document ingestion, text splitting,
+embedding generation, vector storage, retrieval, context construction,
+and answer generation.
+
+RAG is useful for question answering over private documents, enterprise
+knowledge bases, technical documentation, and frequently updated
+information. The quality of its answers depends partly on whether the
+retriever finds relevant and sufficient context.
+
+
+DOCUMENT LOADING AND CHUNKING
+
+Document loading is the process of reading information from files such as
+TXT, PDF, and DOCX documents and converting their contents into a format
+that can be processed by a RAG pipeline.
+
+Text chunking divides long documents into smaller text segments. Smaller
+chunks can improve retrieval precision by allowing a system to identify
+specific information rather than returning an entire document.
+
+Chunk size determines the approximate maximum length of each text chunk.
+Chunk overlap specifies how much text neighboring chunks share. Overlap
+helps preserve context when important information spans a chunk boundary.
+
+Recursive character text splitting attempts to divide text using natural
+boundaries, such as paragraphs and sentences, before splitting it into
+smaller segments. This helps maintain meaningful text units for retrieval.
+
+
+EMBEDDINGS AND VECTOR SEARCH
+
+An embedding is a numerical representation of text that captures useful
+semantic information. Text with similar meanings can have similar vector
+representations, even when the exact words differ.
+
+An embedding model converts queries and document chunks into vectors.
+These vectors can be compared using similarity measures such as cosine
+similarity to identify semantically related content.
+
+Vector search retrieves documents by comparing the embedding of a query
+with stored document embeddings. It is useful when a query expresses an
+idea differently from the wording used in the source documents.
+
+A vector database stores and searches vector representations of data.
+Chroma is a vector database that supports storing document embeddings
+and retrieving documents based on vector similarity.
+
+
+KEYWORD SEARCH AND BM25
+
+Keyword search retrieves documents based on the presence and importance
+of terms in the query. It is particularly useful for exact technical terms,
+product names, error messages, identifiers, and specialized terminology.
+
+BM25 is a ranking algorithm commonly used for keyword-based information
+retrieval. It considers factors including term frequency, inverse document
+frequency, and document length when estimating document relevance.
+
+Term frequency measures how often a query term appears in a document.
+Inverse document frequency helps distinguish common terms from terms
+that are more informative across a collection of documents.
+
+BM25 can perform well when queries contain distinctive keywords, but
+keyword matching alone may miss relevant documents that use different
+words to express the same concept.
+
+
+HYBRID SEARCH
+
+Hybrid search combines keyword-based retrieval with semantic vector
+search. It uses the strengths of both approaches to improve the retrieval
+of relevant documents.
+
+Keyword search can identify exact terms, while semantic search can find
+conceptually related information. Combining these approaches is useful
+when a question includes both specific technical terminology and broader
+natural-language meaning.
+
+Reciprocal Rank Fusion (RRF) is a ranking technique that combines ranked
+lists from multiple retrieval systems. It assigns contributions according
+to the position of each document in each ranking rather than directly
+combining the original retrieval scores.
+
+For a document, the RRF score is calculated by summing the reciprocal of
+a constant plus its rank across the result lists. A document ranked highly
+by multiple retrieval systems can receive a strong combined ranking.
+
+Hybrid search can improve retrieval coverage, but its effectiveness
+depends on the quality of the source documents, retrieval configuration,
+and ranking strategy.
+
+
+RERANKING AND CROSS-ENCODERS
+
+Reranking is a second-stage retrieval process that reorders an initial
+set of retrieved documents according to their relevance to a query.
+
+A typical reranking pipeline first retrieves candidate documents using
+BM25, vector search, or hybrid search. A reranking model then evaluates
+the query-document pairs and assigns relevance scores.
+
+A Cross-Encoder takes a query and a candidate document together as input.
+It jointly processes their text to estimate how relevant the document is
+to the query.
+
+Unlike bi-encoder retrieval, which typically compares separately generated
+query and document embeddings, a Cross-Encoder evaluates the relationship
+between the query and document directly. This can improve ranking quality
+but generally requires more computation per candidate.
+
+A common retrieval pipeline uses hybrid search to retrieve a manageable
+set of candidates and a Cross-Encoder to rerank them. The highest-ranked
+documents are then selected as context for the language model.
+
+Reranking cannot recover relevant information that was absent from the
+initial candidate set. Therefore, the initial retrieval stage must retrieve
+sufficiently relevant candidates for reranking to be effective.
+
+
+RETRIEVAL EVALUATION
+
+Retrieval evaluation measures how effectively a search system finds
+relevant documents for a query.
+
+Precision at K measures the proportion of the top K retrieved documents
+that are relevant. It is useful when the system should return a small,
+high-quality set of documents.
+
+Recall at K measures the proportion of all known relevant documents
+that appear among the top K retrieved results. It helps assess whether
+the retrieval system misses important information.
+
+Mean Reciprocal Rank (MRR) evaluates how highly the first relevant
+document appears in a ranked result list. Higher values indicate that
+relevant results tend to appear earlier.
+
+Normalized Discounted Cumulative Gain (NDCG) evaluates ranked results
+while accounting for both document relevance and position. It can
+support comparisons between retrieval and reranking configurations.
+
+Retrieval evaluation should use representative test queries and
+relevance judgments. A single successful query is not enough to
+establish that a retrieval system performs well overall.
+
+
+COMMON RAG CHALLENGES
+
+Poor retrieval occurs when the system returns documents that do not
+contain the information needed to answer the query. It can result from
+weak embeddings, unsuitable chunk sizes, incomplete source documents,
+or poorly configured retrieval methods.
+
+Hallucination occurs when a language model generates information that
+is unsupported or incorrect. Providing relevant retrieved context can
+reduce this risk, but RAG does not guarantee that every answer is correct.
+
+Context quality refers to how relevant, sufficient, and reliable the
+retrieved information is for answering a question. Irrelevant context
+can distract a language model and reduce answer quality.
+
+A retrieval system should be evaluated using multiple queries, relevant
+document labels, and appropriate ranking metrics. Improving retrieval
+quality and checking the generated answers are separate but complementary
+parts of building a reliable RAG application.
